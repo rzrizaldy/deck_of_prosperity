@@ -1,0 +1,11 @@
+{
+  // Play statistics for both Deck games. Deploy from this folder: npx wrangler deploy
+  "name": "deck-stats",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true, // allrize.tech belongs to another Cloudflare account, so this uses the free address.
+  "assets": { "directory": "public" },
+  "keep_names": false, // The dashboard script is sent to the browser as text.
+  "d1_databases": [{ "binding": "DB", "database_name": "deck-stats", "database_id": "b43411bd-6140-4af1-a3e9-152a529a1ba3" }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4207", "simple": { "limit": 40, "period": 60 } }]
+}

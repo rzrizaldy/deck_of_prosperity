@@ -14,3 +14,5 @@ release/rollback-*/
 # Built bundles go to itch, not Git (GitHub rejects files over 100 MB)
 release/*.zip
 __pycache__/
+
+.wrangler/
