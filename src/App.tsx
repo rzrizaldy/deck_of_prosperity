@@ -211,7 +211,7 @@ function SettingsPanel({ state, dispatch, onClose }: { state: GameState; dispatc
   return (
     <Modal title={tr(locale, 'Settings', 'Pengaturan')} onClose={onClose} className="settings-modal">
       <section className="settings-section">
-        <h3>{tr(locale, 'Sound & music', 'Suara & musik')}</h3>
+        <h3>{tr(locale, 'Sound & music', 'Suara dan musik')}</h3>
         <AudioControls state={state} dispatch={dispatch} />
         <label className="voice-choice">
           {tr(locale, 'Companion voice', 'Suara teman main')}
@@ -221,7 +221,7 @@ function SettingsPanel({ state, dispatch, onClose }: { state: GameState; dispatc
             unlockAudio();
             if (mode !== 'off') playCallout(state.companion, locale, pickCallout(state.companion, locale, 'cleared'), state.muted);
           }}>
-            <option value="hand">{tr(locale, 'Each hand', 'Tiap main kartu')}</option>
+            <option value="hand">{tr(locale, 'Each hand', 'Setiap giliran')}</option>
             <option value="target">{tr(locale, 'Big moments', 'Momen penting saja')}</option>
             <option value="off">{tr(locale, 'Off', 'Mati')}</option>
           </select>
@@ -250,7 +250,7 @@ function SettingsPanel({ state, dispatch, onClose }: { state: GameState; dispatc
               />
               <button type="submit">{tr(locale, 'Unlock', 'Buka')}</button>
             </form>
-            {wrong && <p className="settings-error" role="alert">{tr(locale, 'Try that password again.', 'Kata sandinya belum cocok.')}</p>}
+            {wrong && <p className="settings-error" role="alert">{tr(locale, 'Try that password again.', 'Kata sandi salah. Coba lagi.')}</p>}
           </>
         )}
       </section>
@@ -307,8 +307,8 @@ function ScoreCascade({ sequence }: { sequence: ScoreSequence }) {
     : stamps.slice(0, landed).reduce((sum, stamp) => sum + stamp.points, 0);
   const multiplier = counting ? running.mult : score.baseMultiplier + score.bonusMultiplier;
   const extra = counting ? running.xmult : score.multiplicative;
-  const callout = score.contractBonus ? tr(locale, 'Contract paid', 'Kontrak beres')
-    : cleared ? tr(locale, 'Target cleared', 'Target tembus')
+  const callout = score.contractBonus ? tr(locale, 'Contract paid', 'Kontrak selesai')
+    : cleared ? tr(locale, 'Target cleared', 'Target tercapai')
     : !score.total ? tr(locale, 'No points', 'Skor nol')
     : premium ? tr(locale, 'Big hand', 'Kombo besar') : '';
   return <div className={'score-cascade stage-' + stage + (premium ? ' premium' : '')}>
@@ -564,7 +564,7 @@ function ScoringExample() {
       <div className="example-cards">
         <span style={swatch}>3<b>10</b></span><span style={swatch}>4<b>15</b></span><span style={swatch}>5<b>20</b></span><span style={swatch}>6<b>25</b></span><span style={swatch}>7<b>30</b></span>
       </div>
-      <figcaption>{tr(locale, 'Five cards in a row, all the same colour. That’s a Straight Flush.', 'Dari 3 sampai 7, semuanya sewarna. Ini Straight Flush.')}</figcaption>
+      <figcaption>{tr(locale, 'Five cards in a row, all the same colour. That’s a Straight Flush.', 'Angkanya berurutan dari 3 sampai 7 dan warnanya sama. Ini Straight Flush.')}</figcaption>
       <div className="example-maths">
         <span><small>{tr(locale, 'chips', 'chip')}</small><strong>100</strong></span>
         <i>×</i>
@@ -572,7 +572,7 @@ function ScoringExample() {
         <i>=</i>
         <span className="example-total"><small>{tr(locale, 'score', 'skor')}</small><strong>1,600</strong></span>
       </div>
-      <figcaption>{tr(locale, 'Add up the chips on every card you play. Then multiply by the pattern bonus.', 'Jumlahkan chip semua kartu yang dimainkan, lalu kalikan dengan pengali pola.')}</figcaption>
+      <figcaption>{tr(locale, 'Add up the chips on every card you play. Then multiply by the pattern bonus.', 'Jumlahkan chip pada kartu yang kamu mainkan. Lalu kalikan hasilnya dengan pengali pola.')}</figcaption>
     </figure>
   );
 }
@@ -586,38 +586,38 @@ function Guide({ muted, onClose }: { muted: boolean; onClose: () => void }) {
       <TutorialCard locale={locale} onOpen={() => setLesson(true)} />
       <div className="guide-grid">
         <section>
-          <h3>{tr(locale, 'How the score adds up', 'Dari mana skornya?')}</h3>
+          <h3>{tr(locale, 'How the score adds up', 'Cara menghitung skor')}</h3>
           <ScoringExample />
-          <h3>{tr(locale, 'Each market', 'Tiap pasar')}</h3>
+          <h3>{tr(locale, 'Each market', 'Di setiap pasar')}</h3>
           <ol>
-            <li>{tr(locale, 'You have four plays to reach the target. You can swap cards three times.', 'Kejar target dalam empat giliran. Kamu bisa buang kartu tiga kali.')}</li>
-            <li>{tr(locale, 'Spend your winnings at the Community Market between rounds.', 'Setelah menang, belanjakan hadiahnya di Pasar Bersama.')}</li>
-            <li>{tr(locale, 'Miss one target and you’re out. Clear all eight to win.', 'Gagal sekali, permainan selesai. Lolos delapan pasar, kamu menang.')}</li>
+            <li>{tr(locale, 'You have four plays to reach the target. You can swap cards three times.', 'Kamu punya empat giliran untuk mencapai target. Kamu bisa membuang kartu tiga kali.')}</li>
+            <li>{tr(locale, 'Spend your winnings at the Community Market between rounds.', 'Lolos satu ronde? Kamu bisa belanja di Pasar Bersama.')}</li>
+            <li>{tr(locale, 'Miss one target and you’re out. Clear all eight to win.', 'Kalau giliran habis sebelum target tercapai, permainan berakhir. Lolos di delapan pasar, kamu menang.')}</li>
           </ol>
           <h3>{tr(locale, 'At the shop', 'Saat belanja')}</h3>
           <dl className="glossary">
-            <div><dt>{tr(locale, 'Deed', 'Aset')}</dt><dd>{tr(locale, 'Each property has a rank, a colour and a chip value.', 'Setiap kartu punya nilai, warna, dan jumlah chip.')}</dd></div>
+            <div><dt>{tr(locale, 'Deed', 'Aset')}</dt><dd>{tr(locale, 'Each property has a rank, a colour and a chip value.', 'Tiap kartu punya nilai, warna, dan chip.')}</dd></div>
             <div><dt>{tr(locale, 'Group', 'Grup')}</dt><dd>{tr(locale, 'Five cards of one colour make a Flush.', 'Lima kartu sewarna jadi Flush.')}</dd></div>
-            <div><dt>{tr(locale, 'Partner', 'Mitra')}</dt><dd>{tr(locale, 'A neighbour who gives you a bonus until the game ends.', 'Tetangga yang memberi bonus sampai permainan selesai.')}</dd></div>
-            <div><dt>{tr(locale, 'Renovate', 'Renovasi')}</dt><dd>{tr(locale, 'Add at least 5 chips to one card. Renovate it again for a bigger gain.', 'Tambah minimal 5 chip ke satu kartu. Renovasi lagi, tambahnya makin besar.')}</dd></div>
+            <div><dt>{tr(locale, 'Partner', 'Mitra')}</dt><dd>{tr(locale, 'A neighbour who gives you a bonus until the game ends.', 'Ajak tetangga untuk mendapat bonus sampai akhir permainan.')}</dd></div>
+            <div><dt>{tr(locale, 'Renovate', 'Renovasi')}</dt><dd>{tr(locale, 'Add at least 5 chips to one card. Renovate it again for a bigger gain.', 'Renovasi menambah setidaknya 5 chip. Makin sering kartu yang sama direnovasi, makin besar tambahannya.')}</dd></div>
             <div><dt>{tr(locale, 'Liquidate', 'Jual')}</dt><dd>{tr(locale, 'Sell one card for $1. Keep at least 32 cards.', 'Jual satu kartu seharga $1. Sisakan minimal 32 kartu.')}</dd></div>
           </dl>
         </section>
         <section>
           <h3>{tr(locale, 'Card patterns', 'Pola kartu')}</h3>
-          <p className="guide-note">{tr(locale, 'Ranks run from 2 to Ace. The examples below show one way to make each pattern.', 'Nilai kartu dari 2 sampai As. Ini contoh tiap pola.')}</p>
+          <p className="guide-note">{tr(locale, 'Ranks run from 2 to Ace. The examples below show one way to make each pattern.', 'Nilai kartu mulai dari 2 hingga As.')}</p>
           <div className="rank-list">
             {Object.entries(HANDS).map(([key, hand]) => (
               <div key={key} className="rank-row"><PortfolioRecipe hand={key as keyof typeof HANDS} /><span><strong>{localizedHand(key as keyof typeof HANDS, locale)}</strong><small>{locale === 'en' ? ({ HIGH_ASSET: 'No matching pattern. All chips count.', PAIR: 'Two matching ranks.', TWO_PAIRS: 'Two different matching ranks.', THREE_KIND: 'Three matching ranks.', STRAIGHT: 'Five consecutive ranks.', FLUSH: 'Five cards in one class.', FULL_HOUSE: 'Three matching ranks plus a pair.', FOUR_KIND: 'At least four matching ranks.', STRAIGHT_FLUSH: 'Five consecutive ranks in one class.' } as Record<string, string>)[key] : hand.description}</small></span><b>×{hand.multiplier}</b></div>
             ))}
           </div>
-          <h3>{tr(locale, 'Grow your city', 'Besarin kotamu')}</h3>
+          <h3>{tr(locale, 'Grow your city', 'Bangun kotamu')}</h3>
           <p>{tr(locale, 'Assets that score get built. Build 3 of one colour and that district levels up, adding chips to every matching card. You also pick a free city project after rounds 1, 3 and 5.',
-            'Aset yang cetak poin langsung dibangun. Kumpulkan 3 aset sewarna, kawasannya naik level dan tiap kartunya dapat bonus chip. Setelah ronde 1, 3, dan 5, kamu juga boleh pilih satu proyek kota gratis.')}</p>
-          <h3>{tr(locale, 'Contracts & early close', 'Kontrak & tutup awal')}</h3>
+            'Kartu yang menghasilkan poin jadi bangunan di kotamu. Bangun tiga aset berbeda dengan warna yang sama untuk menaikkan level kawasan. Setiap kartu di kawasan itu lalu mendapat bonus chip. Setelah ronde 1, 3, dan 5, pilih satu proyek kota gratis.')}</p>
+          <h3>{tr(locale, 'Contracts & early close', 'Kontrak dan bonus sisa giliran')}</h3>
           <p>{tr(locale, 'Before your first play, spend a discard on a contract if you like. Beat the target in rounds 1–7 and take $1 per unused hand, or play on for points.',
-            'Sebelum giliran pertama, kamu boleh ambil kontrak dengan menukar satu kesempatan buang. Lolos di ronde 1–7? Ambil $1 per sisa giliran atau lanjut cari poin.')}</p>
-          <h3>{tr(locale, 'Shortcuts', 'Tombol cepat')}</h3>
+            'Sebelum giliran pertama, kamu bisa menukar satu kesempatan buang kartu dengan kontrak. Pada ronde 1 sampai 7, kamu bisa menutup pasar begitu target tercapai. Ambil $1 per sisa giliran atau terus main untuk menambah skor.')}</p>
+          <h3>{tr(locale, 'Shortcuts', 'Pintasan keyboard')}</h3>
           <p>{tr(locale, '1–8 pick · Enter play · D discard · M mute · I inspect · Esc close', '1–8 pilih · Enter main · D buang · M suara · I detail · Esc tutup')}</p>
         </section>
       </div>
@@ -631,7 +631,7 @@ function Compendium({ onClose }: { onClose: () => void }) {
   const collectionGroups: GroupKey[] = ['COMMERCIAL', 'INNOVATION', 'RESIDENTIAL', 'INFRASTRUCTURE'];
   return (
     <Modal title={tr(locale, 'Property Compendium', 'Katalog aset')} onClose={onClose} className="compendium-modal">
-      <p className="compendium-hint">{tr(locale, 'Tap a card to see its artwork and chips.', 'Ketuk kartu untuk melihat gambar dan jumlah chipnya.')}</p>
+      <p className="compendium-hint">{tr(locale, 'Tap a card to see its artwork and chips.', 'Ketuk kartu untuk melihat gambarnya dan mengecek jumlah chip.')}</p>
       <div className="compendium">
         {collectionGroups.map((group) => (
           <section className="collection-column" key={group} style={{ '--collection-color': GROUPS[group].color } as React.CSSProperties}>
@@ -669,7 +669,7 @@ function Challenge({ saved, quickSave, onStart, dispatch, onClose }: {
     : tr(locale, MARKET_DIFFICULTY[deal.difficulty].label, levelNames[deal.difficulty]);
   return <Modal title={tr(locale, 'Challenge a friend', 'Tantang teman')} onClose={onClose} className="challenge">
     <p>{tr(locale, 'Same deal. Highest score wins. Pass the phone or send a code when you finish.',
-      'Siapa yang skornya lebih tinggi? Main bergantian di satu HP atau kirim kode setelah selesai.')}</p>
+      'Siapa yang bisa mencetak skor lebih tinggi? Main bergantian di satu HP atau kirim kode ke teman setelah main.')}</p>
     {quickSave && <button className="secondary" onClick={() => dispatch({type:'LOAD',state:quickSave})}>
       {tr(locale, 'Resume duel', 'Lanjut duel')} · {dealCode(quickSave)} · {quickSave.player.handsLeft} {tr(locale,'left','giliran lagi')}</button>}
     {saved && <button className="secondary" onClick={() => dispatch({ type:'LOAD',state:saved })}>
@@ -679,16 +679,16 @@ function Challenge({ saved, quickSave, onStart, dispatch, onClose }: {
       <button className="secondary" disabled={!offer}>{tr(locale,'Play code','Mainkan')}{offer && ' · ' + describe(offer)}</button>
     </form>
     {offer?.rivalScore !== undefined && <strong>{tr(locale,'Score to beat','Skor lawan')} · {money(offer.rivalScore)}</strong>}
-    {input && !offer && <span role="alert">{tr(locale,'Check the code and game edition.','Cek lagi kodenya. Tiap edisi punya kode sendiri.')}</span>}
+    {input && !offer && <span role="alert">{tr(locale,'Check the code and game edition.','Kode tidak cocok. Cek kodenya dan pastikan kalian main edisi yang sama.')}</span>}
     <div className="challenge-modes">
       <button className="primary" onClick={() => onStart(featured)}><Swords />{tr(locale,'Quick duel','Duel kilat')} · {describe(featured)}</button>
-      <small>{dealCode(featured)} · {best.length ? tr(locale,'Best here ','Rekor di sini ')+money(best[0])
+      <small>{dealCode(featured)} · {best.length ? tr(locale,'Best here ','Rekor duel ini ')+money(best[0])
         : tr(locale,'Beat ','Lewati ')+money(openingScore)}</small>
       <button className="secondary" onClick={() => onStart(dailyDeal())}>{tr(locale,'Daily deal','Tantangan harian')} · {dealCode(today)}</button>
       <small>{tr(locale,'8 markets · New deal at midnight Jakarta time','8 pasar · Kartu baru pukul 00.00 WIB')}</small>
     </div>
     <small>{tr(locale,'Each mode has one save. A fresh deal replaces that mode’s save.',
-      'Setiap mode punya simpanan sendiri. Mulai lagi akan menimpa simpanan mode itu.')}</small>
+      'Kalau mulai lagi, permainan lama di mode ini akan terhapus. Mode lain tetap aman.')}</small>
   </Modal>;
 }
 
@@ -720,18 +720,18 @@ function Menu({ state, challengeSave, quickSave, saved, highScore, legacyCleared
       <section className="menu-brand">
         <LanguageSwitch locale={locale} setLocale={setLocale} />
         <div className="title-lockup"><img src={publicAsset('assets/title-prosperity.webp')} alt="Deck of Prosperity" /></div>
-        <p className="eyebrow">{tr(locale, 'From the corner stall to the skyline', 'Dari warteg sampai gedung tinggi')}</p>
+        <p className="eyebrow">{tr(locale, 'From the corner stall to the skyline', 'Delapan pasar')}</p>
         <h1>{tr(locale, 'Build your city.', 'Bangun kotamu.')}</h1>
-        <p className="menu-copy">{tr(locale, 'Play a hand. Watch your cards turn into a city. Can you clear all eight markets?', 'Mainkan kartu, lihat kotamu tumbuh. Kuat sampai pasar kedelapan?')}</p>
+        <p className="menu-copy">{tr(locale, 'Play a hand. Watch your cards turn into a city. Can you clear all eight markets?', 'Mulai dari warteg, bangun satu kota. Bisa lolos di delapan pasar?')}</p>
         <div className="high-score"><Trophy /> {tr(locale, 'Best score', 'Rekor')} <strong>{money(highScore)}</strong>
           <button className="challenge-launch" onClick={() => { playSound('select', state.muted); setChallenge(true); }}><Swords aria-hidden /> {tr(locale, 'Challenges · 1v1', 'Tantangan · 1v1')}{(challengeSave || quickSave) && ' •'}</button>
           <CityButton state={menuCity(state,saved ?? quickSave ?? challengeSave)} locale={locale} />
         </div>
       </section>
       <section className="menu-panel">
-        {legacyCleared && <p className="notice">{tr(locale, 'Your old save no longer works. We kept your best score.', 'Permainan lama sudah tak bisa dibuka. Rekormu tetap ada.')}</p>}
+        {legacyCleared && <p className="notice">{tr(locale, 'Your old save no longer works. We kept your best score.', 'Permainan lama tak bisa dibuka. Mulai lagi, rekormu tetap tersimpan.')}</p>}
         <fieldset className="difficulty-picker">
-          <legend>{tr(locale, 'Difficulty · target score only', 'Kesulitan · hanya target yang berubah')}</legend>
+          <legend>{tr(locale, 'Difficulty · target score only', 'Tingkat kesulitan · beda target')}</legend>
           {(['casual', 'trader', 'tycoon'] as Difficulty[]).map((item) => (
             <button key={item} className={difficulty === item ? 'active' : ''} aria-pressed={difficulty === item} onClick={() => { setDifficulty(item); playSound('select', state.muted); }} type="button">
               <strong>{tr(locale, MARKET_DIFFICULTY[item].label, levelNames[item])}</strong>
@@ -778,10 +778,10 @@ function Hud({ state, dispatch }: { state: GameState; dispatch: Dispatch }) {
     <>
       <header className="game-hud">
         <div className="round-mark">{state.quick ? <><span>{tr(locale,'Duel','Duel')}</span><strong>{5-state.player.handsLeft}<small>/4</small></strong></>
-          : <><span>{tr(locale,'Market round','Ronde pasar')}</span><strong>{state.round}<small>/8</small></strong></>}</div>
+          : <><span>{tr(locale,'Market round','Ronde')}</span><strong>{state.round}<small>/8</small></strong></>}</div>
         <div className="market-progress" aria-label="Market progress">
           <div className="progress-figures">
-            <span>{tr(locale, 'Portfolio', 'Portofolio')}</span>
+            <span>{tr(locale, 'Portfolio', 'Skor')}</span>
             <strong><AnimatedNumber value={state.player.score} active /></strong>
             <em>{tr(locale, 'of', 'dari')}</em>
             <span>{tr(locale, 'Target', 'Target')}</span>
@@ -820,9 +820,9 @@ function Intro({ state, dispatch }: { state: GameState; dispatch: Dispatch }) {
       {/* The first three things the player will actually touch, in order. The
           Night Market is deliberately left out — they meet it when they win. */}
       <ul className="intro-points">
-        <li><Building2 aria-hidden="true" /><span>{tr(locale, 'Pick 1–5 cards. Try two of the same rank for a Pair.', 'Pilih 1–5 kartu. Dua kartu bernilai sama jadi Pair.')}</span></li>
-        <li><RotateCcw aria-hidden="true" /><span>{tr(locale, 'Tap the example to check the score. Can you beat it?', 'Ketuk contoh untuk cek skor. Coba cari yang lebih tinggi.')}</span></li>
-        <li><Target aria-hidden="true" /><span>{tr(locale, 'Bad draw? Swap up to five cards at a time. You get three discards.', 'Belum cocok? Buang 1–5 kartu sekaligus untuk dapat pengganti. Bisa tiga kali.')}</span></li>
+        <li><Building2 aria-hidden="true" /><span>{tr(locale, 'Pick 1–5 cards. Try two of the same rank for a Pair.', 'Pilih 1–5 kartu. Dua kartu dengan nilai yang sama membentuk Pair.')}</span></li>
+        <li><RotateCcw aria-hidden="true" /><span>{tr(locale, 'Tap the example to check the score. Can you beat it?', 'Ketuk contoh untuk melihat skornya. Bisa dapat skor lebih tinggi?')}</span></li>
+        <li><Target aria-hidden="true" /><span>{tr(locale, 'Bad draw? Swap up to five cards at a time. You get three discards.', 'Buang 1–5 kartu untuk dapat kartu baru. Batasnya tiga kali per ronde.')}</span></li>
       </ul>
       <div className="intro-companion"><img src={buddy.asset} alt="" /><p><b>{buddy.name}</b><span>“{tr(locale, state.companion === 'abah' ? 'Coffee’s still hot. Let’s see what we’ve got.' : 'I’ll do the maths. You pick the cards.', buddy.intro)}”</span></p></div>
       <div className="intro-actions">
@@ -840,26 +840,26 @@ function CompanionRail({ state, prediction }: { state: GameState; prediction: Sc
   const voice = (a: string, b: string, c: string, d: string) =>
     state.companion === 'abah' ? tr(locale, a, b) : tr(locale, c, d);
   const hint = () => {
-    if (!remaining && state.quick) return tr(locale,'Ahead! How high can you go?', 'Sudah lewat! Masih bisa lebih tinggi?');
+    if (!remaining && state.quick) return tr(locale,'Ahead! How high can you go?', 'Target tercapai! Bisa lebih tinggi lagi?');
     if (!remaining) return state.round === 8
       ? tr(locale, 'One last chance at the record.', 'Sekalian pecahkan rekor, yuk.')
       : tr(locale, `Take $${handsLeft} or chase a new record?`, `Ambil $${handsLeft} atau kejar rekor?`);
     if (prediction) {
       const gap = remaining - prediction.total;
-      if (prediction.total === 0) return voice('These earn nothing today.', 'Yang ini lagi kosong, Nak.', 'Zero chips. Check the market.', 'Nol chip. Cek aturan pasar dulu.');
-      if (gap <= 0) return voice('That’ll do it. Deal them in.', 'Nah, yang ini cukup.', 'That clears it!', 'Pas! Targetnya tembus.');
-      if (handsLeft === 1) return tr(locale, `Still ${money(gap)} short. ${discardsLeft ? 'Try a discard?' : 'Try another pattern.'}`, `Masih kurang ${money(gap)}. ${discardsLeft ? 'Tukar kartu dulu?' : 'Coba pola lain.'}`);
-      if (prediction.contractBonus) return tr(locale, 'That seals the contract.', 'Mainkan ini, kontraknya beres.');
-      if (state.selectedIds.length < 5) return voice('Room for another card.', 'Masih muat satu lagi, lho.', 'Try adding a high card.', 'Coba tambah kartu tinggi.');
-      return tr(locale, `That leaves ${money(gap)} to go.`, `Nanti tinggal ${money(gap)} poin lagi.`);
+      if (prediction.total === 0) return voice('These earn nothing today.', 'Yang ini tak dapat poin, Nak.', 'Zero chips. Check the market.', 'Nol chip. Cek kondisi pasar dulu.');
+      if (gap <= 0) return voice('That’ll do it. Deal them in.', 'Nah, yang ini cukup.', 'That clears it!', 'Pas! Targetnya tercapai.');
+      if (handsLeft === 1) return tr(locale, `Still ${money(gap)} short. ${discardsLeft ? 'Try a discard?' : 'Try another pattern.'}`, `Masih kurang ${money(gap)}. ${discardsLeft ? 'Buang kartu dulu?' : 'Coba pola lain.'}`);
+      if (prediction.contractBonus) return tr(locale, 'That seals the contract.', 'Mainkan ini untuk menyelesaikan kontrak.');
+      if (state.selectedIds.length < 5) return voice('Room for another card.', 'Masih muat satu lagi, lho.', 'Try adding a high card.', 'Coba tambah kartu bernilai tinggi.');
+      return tr(locale, `That leaves ${money(gap)} to go.`, `Setelah ini, kurang ${money(gap)} poin.`);
     }
-    if (handsLeft === 1) return voice('Last hand. Take your time.', 'Terakhir, Nak. Pelan-pelan.', 'One hand left. Check the score.', 'Tinggal sekali. Cek skornya.');
+    if (handsLeft === 1) return voice('Last hand. Take your time.', 'Terakhir, Nak. Pelan-pelan.', 'One hand left. Check the score.', 'Giliran terakhir. Cek skornya.');
     if (state.contract?.kind === 'repeat' && !state.contract.complete && state.contract.patterns.length) {
       const name = localizedHand(state.contract.patterns[0], locale);
-      return tr(locale, `Another ${name} pays ×1.5.`, `Ulangi ${name} buat ×1,5.`);
+      return tr(locale, `Another ${name} pays ×1.5.`, `Ulangi ${name}. Skor ×1,5.`);
     }
-    if (state.lastPlayerScore) return tr(locale, `${money(remaining)} to go in ${handsLeft} hands.`, `Kurang ${money(remaining)} poin. Masih bisa main ${handsLeft} kali.`);
-    return voice('Check the market before you buy.', 'Lihat dulu yang laku hari ini.', 'Try adding a card to the example.', 'Coba tambah satu kartu ke contoh tadi.');
+    if (state.lastPlayerScore) return tr(locale, `${money(remaining)} to go in ${handsLeft} hands.`, `Kurang ${money(remaining)} poin. Sisa ${handsLeft} giliran.`);
+    return voice('Check the market before you buy.', 'Lihat dulu yang laku hari ini.', 'Try adding a card to the example.', 'Coba tambah satu kartu lagi.');
   };
   const shout = useContext(CalloutContext);
   const line = prediction ? null : shout;
@@ -887,11 +887,11 @@ function ConsumableRack({ state, dispatch }: { state: GameState; dispatch: Dispa
         <button
           className="secondary"
           disabled={!canUse(item)}
-          title={!canUse(item) ? item.id === 'SITA' ? tr(locale, 'Select exactly three deeds first.', 'Pilih tepat tiga kartu dulu.') : tr(locale, 'Select exactly one deed first.', 'Pilih tepat satu kartu dulu.') : undefined}
+          title={!canUse(item) ? item.id === 'SITA' ? tr(locale, 'Select exactly three deeds first.', 'Pilih tiga kartu dulu.') : tr(locale, 'Select exactly one deed first.', 'Pilih satu kartu dulu.') : undefined}
           onClick={() => { unlockAudio(); dispatch({ type: 'USE_CONSUMABLE', consumableId: item.id }); playSound('purchase', state.muted); pulseHaptic(7); }}
         >{tr(locale, 'Use', 'Pakai')}</button>
       </article>)}
-    </div> : <p>{tr(locale, 'Win a market to buy one-use tools.', 'Tembus satu pasar dulu baru bisa beli alat.')}</p>}
+    </div> : <p>{tr(locale, 'Win a market to buy one-use tools.', 'Setelah ronde pertama, kamu bisa beli alat.')}</p>}
   </section>;
 }
 
@@ -907,7 +907,7 @@ function ContractDesk({ state, dispatch, prediction, busy }: {
   const rules = {
     repeat: tr(locale, 'Play the same pattern twice in a row. Score ×1.5 on the second play.', 'Mainkan pola yang sama dua kali beruntun. Skor kedua dikali 1,5.'),
     variety: state.quick ? tr(locale,'Play three different patterns. The third scores ×1.75.', 'Mainkan tiga pola berbeda. Skor ketiga dikali 1,75.')
-      : tr(locale, 'Play three different patterns. The third earns ×1.25 and $2.', 'Mainkan tiga pola berbeda. Pola ketiga dapat ×1,25 dan $2.'),
+      : tr(locale, 'Play three different patterns. The third earns ×1.25 and $2.', 'Mainkan tiga pola berbeda. Skor ketiga dikali 1,25. Kamu juga dapat $2.'),
   };
   const locked = !!state.lastPlayerScore || !state.player.discardsLeft;
   const ready = !!prediction?.contractBonus;
@@ -928,13 +928,13 @@ function ContractDesk({ state, dispatch, prediction, busy }: {
     {open && createPortal(<Modal title={title} className="contract-modal" onClose={() => setOpen(false)}>
       <p>{contract ? rules[contract.kind] : tr(locale,
         'Before your first play, spend one discard to sign one optional contract for this market.',
-        'Mau ambil kontrak? Biayanya satu kesempatan buang. Pilih sebelum giliran pertama.')}</p>
+        'Pilih kontrak sebelum giliran pertama. Biayanya satu kesempatan buang kartu.')}</p>
       {contract ? <strong>{contract.patterns.map(hand => localizedHand(hand, locale)).join(' → ') || '0'} {contract.complete && '✓'}</strong>
         : <div className="contract-options">{(['repeat', 'variety'] as const).map(kind =>
           <button key={kind} onClick={() => sign(kind)}><b>{names[kind]}</b><span>{rules[kind]}</span>
             <strong>{tr(locale, 'Sign', 'Ambil')} · {rewards[kind]}</strong></button>)}</div>}
       <p>{tr(locale, 'Only positive scores count. The bonus applies once, to the hand that completes the contract.',
-        'Skor nol tidak dihitung. Bonus cair sekali saat kontrak selesai.')}</p>
+        'Skor nol tidak dihitung. Kamu dapat bonus sekali saat kontrak selesai.')}</p>
     </Modal>, document.querySelector('.game-screen')!)}
   </>;
 }
@@ -954,7 +954,7 @@ function DrawLedger({ state, onClose }: { state: GameState; onClose: () => void 
         })}
       </tr>)}</tbody>
     </table>
-    <p>{tr(locale, 'These are the cards left to draw. Discards shuffle back in when the pile runs out.', 'Ini jumlah kartu yang belum keluar. Setelah dek habis, kartu buangan diacak lagi.')}</p>
+    <p>{tr(locale, 'These are the cards left to draw. Discards shuffle back in when the pile runs out.', 'Ini kartu yang belum keluar. Kalau dek habis, kartu yang kamu buang akan diacak lagi.')}</p>
   </Modal>;
 }
 
@@ -975,7 +975,7 @@ function PatternShelf({ state, dispatch }: { state: GameState; dispatch: Dispatc
           <i key={card.instanceId} style={{ background: GROUPS[card.group].color, color: GROUPS[card.group].ink }}>{rankLabel(card.rank)}</i>)}</span>
         <span>{pattern.hand === 'HIGH_ASSET' ? tr(locale,'One card','Satu kartu') : localizedHand(pattern.hand, locale)} <b>×{HANDS[pattern.hand].multiplier}</b></span>
       </button></div>
-    </> : <p>{tr(locale, 'No chips here. Try a discard.', 'Semua kartu nol chip. Coba tukar.')}</p>}
+    </> : <p>{tr(locale, 'No chips here. Try a discard.', 'Semua kartu bernilai nol. Coba buang beberapa.')}</p>}
   </section>;
 }
 
@@ -1134,7 +1134,7 @@ function GameTable({ state, dispatch }: { state: GameState; dispatch: Dispatch }
                 ? tr(locale,
                   `You scored ${money(state.lastPlayerScore.total)} with ${localizedHand(state.lastPlayerScore.hand, locale)}.`,
                   `Dapat ${money(state.lastPlayerScore.total)} dari ${localizedHand(state.lastPlayerScore.hand, locale)}.`)
-                : tr(locale, 'Market effects are included. Tap the deck to see what’s left.', 'Efek pasar sudah dihitung. Ketuk dek untuk cek sisa kartu.')}</p>
+                : tr(locale, 'Market effects are included. Tap the deck to see what’s left.', 'Skormu sudah memperhitungkan kondisi pasar. Ketuk dek untuk melihat sisa kartu.')}</p>
           </div>
         </aside>
         <section className={'play-zone' + (state.quick ? '' : ' has-districts') + (showcase ? ' showcase' : '')}>
@@ -1148,7 +1148,7 @@ function GameTable({ state, dispatch }: { state: GameState; dispatch: Dispatch }
             <span><Target aria-hidden="true" /> {tr(locale, 'Market target', 'Target pasar')}</span>
             <strong>{money(target)}</strong>
             <ProgressRail score={state.player.score} target={target} tone="table" />
-            <small>{remaining ? tr(locale, `${money(remaining)} to clear`, `kurang ${money(remaining)}`) : tr(locale, 'Target cleared', 'Tembus')}</small>
+            <small>{remaining ? tr(locale, `${money(remaining)} to clear`, `Kurang ${money(remaining)} poin`) : tr(locale, 'Target cleared', 'Target tercapai')}</small>
           </div>
           <div className="market-modifier" role="note" aria-label={`${modifier.name}: ${modifier.summary}`}>
             <img src={publicAsset(`assets/modifiers/${state.modifier.art}.webp`)} alt="" />
@@ -1265,7 +1265,7 @@ function Shop({ state, dispatch }: { state: GameState; dispatch: Dispatch }) {
       <Hud state={state} dispatch={dispatch} />
       <div className="shop-wrap">
         <header className="shop-heading">
-          <div><span>{tr(locale, `Round ${state.round} secured`, `Ronde ${state.round} beres`)}</span><h1>{tr(locale, 'Community Market', 'Pasar Bersama')}</h1><p className={shout ? 'shout' : ''}>{shout ? COMPANIONS[state.companion].name + ': ' + shout : state.banked ? tr(locale, `Early close · +$${state.banked}`, `Tutup awal · +$${state.banked}`) : tr(locale, 'Who’s joining the table?', 'Siapa yang mau kamu ajak main?')}</p></div>
+          <div><span>{tr(locale, `Round ${state.round} secured`, `Lolos ronde ${state.round}`)}</span><h1>{tr(locale, 'Community Market', 'Pasar Bersama')}</h1><p className={shout ? 'shout' : ''}>{shout ? COMPANIONS[state.companion].name + ': ' + shout : state.banked ? tr(locale, `Early close · +$${state.banked}`, `Sisa giliran · +$${state.banked}`) : tr(locale, 'Who’s joining the table?', 'Mau ajak tetangga yang mana?')}</p></div>
           <div className={`cash-pile ${spend ? 'spending' : ''}`}>
             <Coins /> ${state.player.cash}
             {spend && <b key={spend.id} className="spend-chip" aria-hidden="true">{spend.amount ? `−$${spend.amount}` : '+$1'}</b>}
@@ -1334,10 +1334,10 @@ function Shop({ state, dispatch }: { state: GameState; dispatch: Dispatch }) {
                   <small>
                     {canLiquidate
                       ? locale === 'id'
-                        ? <>Jual <b>{picked ? picked.name : 'aset terpilih'}</b> seharga $1. Sisa dek jadi {deckSize(state.player) - 1} kartu.</>
+                        ? <>Jual <b>{picked ? picked.name : 'aset terpilih'}</b> seharga $1. Sisa dek {deckSize(state.player) - 1} kartu.</>
                         : <>Sell <b>{picked ? picked.name : 'the chosen deed'}</b> for $1. You’ll have {deckSize(state.player) - 1} cards left.</>
                       : locale === 'id'
-                        ? <>Sisa {MIN_DECK_SIZE} kartu. Dek sudah di batas minimum.</>
+                        ? <>Sisakan minimal {MIN_DECK_SIZE} kartu.</>
                         : <>You need to keep at least {MIN_DECK_SIZE} cards.</>}
                   </small>
                 </div>
@@ -1356,7 +1356,7 @@ function Shop({ state, dispatch }: { state: GameState; dispatch: Dispatch }) {
                 <button disabled={state.player.cash < price || state.player.consumables.length >= 2} onClick={() => buy({ type: 'BUY_CONSUMABLE', consumableId: item.id }, item.id, price)}>{tr(locale, 'Buy', 'Beli')} · ${price}</button>
               </article>;
             })}
-            {!shop.consumables.length && <p className="sold-out">{tr(locale, 'No tools left on this stall.', 'Alat di lapak ini habis.')}</p>}
+            {!shop.consumables.length && <p className="sold-out">{tr(locale, 'No tools left on this stall.', 'Alat di sini sudah habis.')}</p>}
           </div>
         </section>
       </div>
@@ -1386,16 +1386,16 @@ function Ending({ state, dispatch }: { state: GameState; dispatch: Dispatch }) {
           <span>{tr(locale,'Quick duel','Duel kilat')} · {dealCode(state)} · {tr(locale,'4 hands','4 giliran')}</span>
           <h1>{state.rivalScore === state.runScore ? tr(locale,'Dead even!','Seri!')
             : state.rivalScore !== undefined ? (won ? tr(locale,'You win!','Kamu menang!') : tr(locale,'Rematch?','Tanding lagi?'))
-            : won ? tr(locale,'Target cleared!','Target tembus!') : gameTarget(state)-state.runScore===1 ? tr(locale,'One point short!','Kurang 1 poin!') : tr(locale, 'Play it again?', 'Coba lagi?')}</h1>
+            : won ? tr(locale,'Target cleared!','Target tercapai!') : gameTarget(state)-state.runScore===1 ? tr(locale,'One point short!','Kurang 1 poin!') : tr(locale, 'Play it again?', 'Coba lagi?')}</h1>
           <p>{state.rivalScore!==undefined
             ? tr(locale,'Score to beat ','Skor lawan ')+money(state.rivalScore)+'.'
             : tr(locale,'Your target was ','Targetmu ')+money(gameTarget(state))+'.'}</p>
         </> : <>
-        <span>{won ? tr(locale, 'Eight markets conquered', 'Lolos delapan pasar') : tr(locale, `Run ended in round ${state.round}`, `Habis di ronde ${state.round}`)}</span>
+        <span>{won ? tr(locale, 'Eight markets conquered', 'Lolos delapan pasar') : tr(locale, `Run ended in round ${state.round}`, `Berakhir di ronde ${state.round}`)}</span>
         <h1>{won ? tr(locale, 'The whole block made it!', 'Sekampung ikut menang!') : tr(locale, 'Closing time.', 'Pasarnya keburu tutup.')}</h1>
         <p>{won
           ? tr(locale, 'All eight markets cleared. Dinner’s on you.', 'Delapan pasar beres. Malam ini kamu yang traktir, ya.')
-          : tr(locale, `You needed ${money(gameTarget(state))} and closed at ${money(state.player.score)}.`, `Butuh ${money(gameTarget(state))}, tapi cuma ${money(state.player.score)}.`)}</p>
+          : tr(locale, `You needed ${money(gameTarget(state))} and closed at ${money(state.player.score)}.`, `Skormu ${money(state.player.score)}. Targetnya ${money(gameTarget(state))}.`)}</p>
         </>}
         <div className="ending-score"><span>{tr(locale, 'Total score', 'Skor total')}</span><strong>{money(state.runScore)}</strong></div>
         {shout && <p className="ending-voice"><img src={COMPANIONS[state.companion].asset} alt="" />“{shout}”</p>}
@@ -1482,7 +1482,7 @@ export default function App() {
       {state.phase === 'playing' && <GameTable state={state} dispatch={dispatch} />}
       {state.phase === 'shop' && <Shop state={state} dispatch={dispatch} />}
       {(state.phase === 'victory' || state.phase === 'gameover') && <Ending state={state} dispatch={dispatch} />}
-      {offline && <small className="save-warning" role="alert">{tr(locale, 'Storage blocked · session only', 'Penyimpanan diblokir · hanya sesi ini')}</small>}
+      {offline && <small className="save-warning" role="alert">{tr(locale, 'Storage blocked · session only', 'Permainan tidak tersimpan. Izinkan penyimpanan di peramban.')}</small>}
     </CalloutContext.Provider></LocaleContext.Provider>
   );
 }

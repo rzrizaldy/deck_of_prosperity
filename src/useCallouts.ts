@@ -55,7 +55,7 @@ export function useCallouts(state: GameState, locale: 'id' | 'en') {
   }, [state, locale]);
   useEffect(() => {
     if (!line) return;
-    const timer = window.setTimeout(() => setLine(null), 3400);
+    const timer = window.setTimeout(() => setLine(null), 4200);
     return () => window.clearTimeout(timer);
   }, [line]);
   return line?.text ?? null;

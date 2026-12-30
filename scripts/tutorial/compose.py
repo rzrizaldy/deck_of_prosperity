@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 FPS, W, H, RATE = 30, 1280, 720, 48000
 GOLD, CREAM, INK = (241, 197, 99), (255, 252, 240), (23, 59, 57)
 LABELS = {
-    'id': {'pair': 'Angka sama = Pair', 'win': 'Lewati 8 pasar = menang', 'title': 'Cara main', 'sub': 'Belajar dalam satu menit'},
+    'id': {'pair': 'Dua angka sama = Pair', 'win': 'Menang di 8 pasar', 'title': 'Cara main', 'sub': 'Semenit bareng Azah'},
     'en': {'pair': 'Same number = Pair', 'win': 'Clear 8 markets = win', 'title': 'How to play', 'sub': 'Learn it in a minute'},
 }
 
@@ -23,8 +23,14 @@ def timeline(script, locale, work):
         take = json.loads((work / f"voice/{locale}/{line['id']}.json").read_text())
         assert take['text'] == line['text'], 'Render the voice first: ' + line['id']
         assert len(take['words']) == len(line['text'].split()), line['id']
-        lines[line['id']] = {'start': t, 'end': t + take['seconds'], 'words': [[t + a, t + b] for a, b in take['words']]}
-        t += take['seconds'] + line['gap']
+        # Match Azah's higher in-game delivery. Let her perk up a little on the
+        # asides, keeping the instructions and the sums at the steadier rate.
+        rate = 1
+        if locale == 'id':
+            rate = 1.06 if line['id'] in ('hello', 'pair', 'flush', 'bye') else 1.04
+        lines[line['id']] = {'start': t, 'end': t + take['seconds'] / rate, 'rate': rate,
+                             'words': [[t + a / rate, t + b / rate] for a, b in take['words']]}
+        t += take['seconds'] / rate + line['gap']
     before = lambda name, lead=.18: lines[name]['start'] - lead
     cuts = [0, before('target'), before('better', .3), before('bad'), lines['close']['words'][4][0] + .32,
             before('win', .1), before('bye'), t]
@@ -258,8 +264,9 @@ def subtitle(lines, font):
 
 # ---------------------------------------------------------------- sound
 
-def load_audio(path):
-    raw = sp.run(['ffmpeg', '-v', 'error', '-i', str(path), '-ac', '1', '-ar', str(RATE), '-f', 'f32le', '-'], capture_output=True, check=True)
+def load_audio(path, rate=1):
+    shift = ['-af', f'aresample=24000,asetrate={round(rate * 24000)}'] if rate != 1 else []
+    raw = sp.run(['ffmpeg', '-v', 'error', '-i', str(path), *shift, '-ac', '1', '-ar', str(RATE), '-f', 'f32le', '-'], capture_output=True, check=True)
     return np.frombuffer(raw.stdout, np.float32)
 
 
@@ -310,7 +317,7 @@ def soundtrack(repo, work, locale, tl, sounds):
         part = sound[:max(0, n - a)]
         track[a:a + len(part)] += part
     for name, line in tl['lines'].items():
-        put(voice, load_audio(work / f'voice/{locale}/{name}.wav'), line['start'])
+        put(voice, load_audio(work / f'voice/{locale}/{name}.wav', line.get('rate', 1)), line['start'])
     kit = effects(repo)
     for sound in sounds:
         put(fx, kit[sound['name']], sound['t'])

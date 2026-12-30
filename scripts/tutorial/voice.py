@@ -67,6 +67,7 @@ def main():
     ap.add_argument('--work', type=Path, default=REPO / 'tmp/tutorial')
     ap.add_argument('--locales', default='id,en')
     ap.add_argument('--takes', type=int, default=4)
+    ap.add_argument('--source-dir', type=Path, help='use finished takes from here (<line id>.wav) instead of the local voice')
     args = ap.parse_args()
     script = json.loads((HERE / 'script.json').read_text())
     backend = verifier = None
@@ -75,6 +76,19 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
         for line in script[locale]:
             meta = out / f"{line['id']}.json"
+            if args.source_dir:
+                verifier = verifier or rv.WhisperVerifier()
+                audio, rate = sf.read(args.source_dir / f"{line['id']}.wav", dtype='float32', always_2d=True)
+                audio = trim(audio.mean(axis=1), rate)
+                wav = out / f"{line['id']}.wav"
+                sf.write(wav, audio, rate)
+                heard = verifier.words(wav, locale)
+                said = ' '.join(w for w, _, _ in heard)
+                match = rv.difflib.SequenceMatcher(None, plain(line['text'], locale), plain(said, locale)).ratio()
+                print(f"{locale}/{line['id']}: {len(audio) / rate:.2f}s match {match:.2f} {said!r}", flush=True)
+                meta.write_text(json.dumps({'text': line['text'], 'heard': said, 'match': round(match, 3), 'seconds': len(audio) / rate,
+                                            'words': timed(line['text'], heard, locale), 'raw': heard}, indent=1))
+                continue
             if meta.exists() and json.loads(meta.read_text())['text'] == line['text']:
                 old = json.loads(meta.read_text())
                 if 'raw' not in old:
