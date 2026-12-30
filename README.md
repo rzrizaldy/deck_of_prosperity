@@ -30,10 +30,20 @@ npm run test:e2e
 
 The project uses React, TypeScript, Vite, Vitest, and Playwright. Saves are local to the browser; there is no backend, account system, analytics, or online leaderboard.
 
+## Tutorial video
+
+First-time players see **Learn to play** on the menu. The same narrated lesson (under a minute, Indonesian and English, with captions) sits at the top of How to play. Files live in `public/assets/tutorial/`.
+
 ## Deployment
 
 `.do/app.yaml` defines a DigitalOcean App Platform static site. It builds with `npm ci && npm run build`, publishes `dist`, and falls back to `index.html` for client-side navigation.
 
+The app reads a plain Git clone URL, so pushing to `main` does not deploy by itself. Release with:
+
+```bash
+doctl apps create-deployment 31c6a780-6e84-4400-9365-4b1fe56d6199 --wait
+```
+
 ## Artwork and audio
 
-The published edition uses new ImageGen-created light prosperity illustration families for all deed cards, Community Partner cards, companions, and the landing backdrop. All interface composition remains code-native for clarity and responsive play. Audio is procedural Web Audio: a bright gamelan-and-kalimba loop plus warm interaction cues, with no inherited character voice clips.
+The published edition uses new ImageGen-created light prosperity illustration families for all deed cards, Community Partner cards, companions, and the landing backdrop. All interface composition remains code-native for clarity and responsive play. Music and table sounds are recorded files played through Web Audio. Abah and Azah speak with synthetic voices rendered locally by `scripts/render-voice.py`; the lines live in `src/game/callouts.ts`.
