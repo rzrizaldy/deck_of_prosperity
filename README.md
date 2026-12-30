@@ -1,6 +1,6 @@
 # Deck of Prosperity
 
-A bright Indonesian property-card roguelike about building value together. It keeps the original Balatro × Monopoly Deal scoring, deck-building, markets, and progression intact—only the published identity, illustration system, characters, copy, and audio have been retuned for optimism.
+A bright Indonesian property-card roguelike about building value together. Play poker-style hands with real Indonesian places, and every card that scores becomes part of a live 3D city that feeds back into your score.
 
 ## Play
 
@@ -14,7 +14,11 @@ Every market gives an independently shuffled copy of the persistent deck, an eig
 
 `(card chips + chip bonuses) × (base multiplier + multiplier bonuses) × multiplicative effects`
 
-After clearing a target, invite Community Partners, acquire deeds, renovate one deed, curate one deed while the deck remains above the minimum, or reroll the offers. The gameplay model deliberately remains unchanged from the original private prototype.
+After clearing a target, invite Community Partners, acquire deeds, renovate one deed, curate one deed while the deck remains above the minimum, or reroll the offers.
+
+### City rules
+
+Assets that score are built in the city shown on the table. Three, six and ten different assets of one group raise that district to levels 1, 2 and 3, adding 5, 10 and 15 chips to each scoring card of that group. After markets 1, 3 and 5 the player picks one of three free city projects (`src/game/projects.ts`). Quick duels skip both systems, so existing duel codes score exactly as before.
 
 ## Development
 
