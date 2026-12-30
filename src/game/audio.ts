@@ -201,6 +201,28 @@ export function playSound(name: SoundName, muted: boolean): void {
   });
 }
 
+let entrance: Promise<ArrayBuffer | null> | undefined;
+/** Fetch the opening shuffle ahead of the tap, which is the first moment sound is allowed. */
+export function prepareEntrance() {
+  entrance ??= fetch(publicAsset('assets/audio/riffle.mp3')).then(file => file.ok ? file.arrayBuffer() : null).catch(() => null);
+}
+export function playEntrance(muted: boolean) {
+  unlockAudio();
+  const ctx = context;
+  if (!audible(muted) || !ctx) return;
+  prepareEntrance();
+  const asked = performance.now();
+  void Promise.all([entrance, ctx.resume()]).then(([file]) => file && ctx.decodeAudioData(file.slice(0))).then(buffer => {
+    // The cards are already moving; a very late shuffle would only confuse.
+    if (!buffer || !master || performance.now() - asked > 450) return;
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(master);
+    source.onended = () => source.disconnect();
+    source.start();
+  }).catch(() => undefined);
+}
+
 /** Play the selected Konco's short procedural cue once the player passes the target. */
 export function playCompanionSfx(companion: CompanionId, muted: boolean): boolean {
   if (muted || volume <= 0) return false;

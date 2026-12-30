@@ -1,4 +1,4 @@
-import { test, type Page } from '@playwright/test';
+import { test, type Page } from './test';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { SAVE_KEY } from '../../src/game/persistence';
 import type { Card, GameState } from '../../src/game/types';
