@@ -3,9 +3,11 @@
   "name": "deck-stats",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
-  "workers_dev": true, // allrize.tech belongs to another Cloudflare account, so this uses the free address.
+  "account_id": "91a3dc2859f2d445f97ab3de7cc731e0", // The account that owns allrize.tech.
+  "workers_dev": false,
+  "routes": [{ "pattern": "stats-deck-game.allrize.tech", "custom_domain": true }],
   "assets": { "directory": "public" },
   "keep_names": false, // The dashboard script is sent to the browser as text.
-  "d1_databases": [{ "binding": "DB", "database_name": "deck-stats", "database_id": "b43411bd-6140-4af1-a3e9-152a529a1ba3" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "deck-stats", "database_id": "d8b7333d-d225-41a1-9333-3f076b387cfe" }],
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "4207", "simple": { "limit": 40, "period": 60 } }]
 }
